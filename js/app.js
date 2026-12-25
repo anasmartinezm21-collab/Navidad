@@ -145,7 +145,8 @@ function montar1() {
     const o = OBJETOS[k], [x, y, ow, oh] = D.box[k], d = (n++ * 1.1) + 's';
     const b = el('img', 'brillo pulso', { alt: '', src: `${IMG}${modo}/brillo-${k}.webp` }); b.style.setProperty('--d', d); poner(b, D.glow[k][0], D.glow[k][1], D.glow[k][2], D.glow[k][3]);
     const c = poner(el('span', 'chispa'), x + ow * .2, y + oh * .22); c.style.setProperty('--d', d);
-    const marca = poner(el('img', 'marca', { alt: '', src: IMG + 'estrella.png' }), x + ow * (k === 'sofa' ? .52 : k === 'globe' ? .8 : k === 'gramo' && modo !== 'portrait' ? .46 : .9), y + oh * .08);
+    const marca = poner(el('img', 'marca', { alt: '', src: IMG + 'estrella.png' }), x + ow * (k === 'sofa' ? .52 : k === 'globe' ? .8 : k === 'gramo' ? (modo === 'portrait' ? .47 : .46) : .9), y + oh * (k === 'gramo' && modo === 'portrait' ? .83 : .08));
+    marca.classList.toggle('grande', modo === 'portrait'); // en celular la escena se ve más pequeña
     const bt = poner(el('button', 'objeto', { 'aria-label': o.nombre }), x, y, ow, oh);
     bt.style.clipPath = `polygon(${D.forma[k].map(p => p[0] + '% ' + p[1] + '%').join(',')})`; // solo responde la silueta del objeto
     bt.onclick = () => { if (!ocupado) o.abre(); };
@@ -191,7 +192,7 @@ function abrir(cont, { clase = '', cerrar = true, luego = null, nombre = '' } = 
 function ajustarLetra(c) { c.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(c).fontSize); f > 17 && c.scrollHeight > c.clientHeight + 1; f -= .5) c.style.fontSize = f + 'px'; }
 async function cerrarCapa() {
   const c = $('#capa'), f = alCerrar, t = turno; alCerrar = null; if (c.hidden) return; c.classList.remove('ver'); await espera(600); if (t !== turno) return;
-  c.hidden = true; c.innerHTML = ''; if (f) f(); if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
+  c.hidden = true; c.innerHTML = ''; try { if (f) f(); } catch (e) { console.error(e); } if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
   if (!ocupado && pendientes.length) entregar();
 }
 $('#capa').addEventListener('click', e => { if ((e.target === $('#capa')) && $('#capa').cerrable) cerrarCapa(); });
