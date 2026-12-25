@@ -94,7 +94,7 @@ function camara(S, fx = .5, fy = .5, k = 1, dur = 0, anclaY = .5, anclaX = .5) {
 function cuadroDe(src, i, c, f) { const d = el('div', 'cuadroHoja'); d.style.backgroundImage = `url(${src})`; d.style.backgroundSize = `${c * 100}% ${f * 100}%`; d.style.backgroundPosition = `${c > 1 ? (i % c) * 100 / (c - 1) : 0}% ${f > 1 ? Math.floor(i / c) * 100 / (f - 1) : 0}%`; return d; }
 function tira(S, nombre, caja, cls = '') {
   const d = poner(el('div', 'tira ' + cls), ...caja), [n, c, f] = D.hojas[nombre]; d.cuadros = [];
-  for (let i = 0; i < n; i++) { const q = cuadroDe(`${IMG}${modo}/${nombre}.webp?v=5`, i, c, f); d.append(q); d.cuadros.push(q); }
+  for (let i = 0; i < n; i++) { const q = cuadroDe(`${IMG}${modo}/${nombre}.webp?v=6`, i, c, f); d.append(q); d.cuadros.push(q); }
   S.l.append(d); return d;
 }
 async function animar(d, de, a, ms) {
@@ -133,8 +133,8 @@ function montar1() {
   S1.cuadro = poner(el('div', 'cuadro'), ...D.photo); l.append(S1.cuadro); pintarPiezas(S1.cuadro);
   // adornos: recortes de la misma escena
   const [bx, by, bw, bh] = D.treebox; S1.adornos = D.orn.map(([x, y, r]) => {
-    const a = poner(el('div', 'adorno'), x - r, y - r, 2 * r, 2 * r); a.style.backgroundImage = `url(${IMG}${modo}/adornos.webp?v=5)`; a.style.backgroundSize = `${bw}px ${bh}px`; a.style.backgroundPosition = `${bx - x + r}px ${by - y + r}px`; l.append(a); return a; });
-  S1.luces = el('div', 'capaImg luces'); S1.luces.append(el('img', 'capaImg', { alt: '', src: `${IMG}${modo}/completo.webp?v=5` })); l.append(S1.luces);
+    const a = poner(el('div', 'adorno'), x - r, y - r, 2 * r, 2 * r); a.style.backgroundImage = `url(${IMG}${modo}/adornos.webp?v=6)`; a.style.backgroundSize = `${bw}px ${bh}px`; a.style.backgroundPosition = `${bx - x + r}px ${by - y + r}px`; l.append(a); return a; });
+  S1.luces = el('div', 'capaImg luces'); S1.luces.append(el('img', 'capaImg', { alt: '', src: `${IMG}${modo}/completo.webp?v=6` })); l.append(S1.luces);
   const [sx, sy] = D.star, hr = w * (modo === 'portrait' ? .2 : .1); S1.halo = poner(el('div', 'haloEstrella'), sx - hr, sy - hr, 2 * hr, 2 * hr); l.append(S1.halo);
   // la foto y la nieve quedan por encima de la capa iluminada
   l.append(cv, S1.cuadro);
@@ -341,8 +341,8 @@ function cine(v) {
 
 /* ---------- segunda escena ---------- */
 function montar2() {
-  D = DATOS[modo]; const l = $('#escena2 .lienzo'); l.innerHTML = ''; const [w, h] = D.s2; S2 = { l, w, h, seg: modo === 'portrait' ? [.86, .84] : [.93, .9] }; poner(l, 0, 0, w, h); $('#escena2 .fondo').style.backgroundImage = `url(${IMG}${modo}/juntos.jpg?v=5)`;
-  l.append(el('img', 'capaImg', { src: `${IMG}${modo}/juntos.jpg?v=5`, alt: 'Los dos, como muñecos de fieltro, sentados juntos en el sofá' })); fuego(tira(S2, 's2fuego', D.s2fire, 'pluma')); const [fx, fy, fw, fh] = D.s2fire; l.append(poner(el('div', 'calor'), fx - fw, fy - fh * .7, fw * 3, fh * 2.6));
+  D = DATOS[modo]; const l = $('#escena2 .lienzo'); l.innerHTML = ''; const [w, h] = D.s2; S2 = { l, w, h, seg: modo === 'portrait' ? [.86, .84] : [.93, .9] }; poner(l, 0, 0, w, h); $('#escena2 .fondo').style.backgroundImage = `url(${IMG}${modo}/juntos.jpg?v=6)`;
+  l.append(el('img', 'capaImg', { src: `${IMG}${modo}/juntos.jpg?v=6`, alt: 'Los dos, como muñecos de fieltro, sentados juntos en el sofá' })); fuego(tira(S2, 's2fuego', D.s2fire, 'pluma')); const [fx, fy, fw, fh] = D.s2fire; l.append(poner(el('div', 'calor'), fx - fw, fy - fh * .7, fw * 3, fh * 2.6));
   S2.regalos = tira(S2, 'regalo', D.gifts, 'pluma');
 }
 function ubicarFinal() {
@@ -365,7 +365,7 @@ async function finalizar() {
 }
 // borra el progreso de este dispositivo y vuelve al regalo cerrado
 function reiniciar() { try { localStorage.removeItem(CLAVE); } catch {} location.reload(); }
-const precargar2 = () => Promise.all(['juntos.jpg?v=5', 'regalo.webp?v=5', 's2fuego.webp?v=5'].map(f => cargar(`${IMG}${modo}/${f}`)));
+const precargar2 = () => Promise.all(['juntos.jpg?v=6', 'regalo.webp?v=6', 's2fuego.webp?v=6'].map(f => cargar(`${IMG}${modo}/${f}`)));
 
 /* ---------- inicio ---------- */
 const cajaR = $('#cajaRegalo'); cajaR.append(el('img', '', { src: IMG + 'inicio/regalo.webp', alt: '' }));
@@ -373,7 +373,7 @@ const hojasR = DATOS.inicio.map((h, k) => IMG + `inicio/abrir${k + 1}.webp`); co
 DATOS.inicio.forEach(([n, c, f], k) => { for (let i = 0; i < n; i++) cajaR.append(cuadroDe(hojasR[k], i, c, f)); }); cajaR.cuadros = [...cajaR.children]; const luzR = el('div', ''); luzR.id = 'luzRegalo'; luzR.style.zIndex = 20; cajaR.append(luzR);
 function medirInicio() { const l = Math.max(innerWidth, innerHeight) * 1.0, L = Math.max(l, Math.min(innerWidth / .5, innerHeight / .62)); const lado = innerWidth < innerHeight ? Math.max(innerHeight, Math.min(innerWidth / .44, innerHeight * 1.05)) : Math.max(innerWidth, L); poner(cajaR, innerWidth / 2, innerHeight / 2, lado, lado); const [x, y, w] = DATOS.regalo; const b = $('#abrir'); poner(b, innerWidth / 2 + (x - .5) * lado, innerHeight / 2 + (y - .5) * lado, w * lado, w * lado); }
 medirInicio(); const nv = nieve($('#nieveInicio'), 110, 2.4);
-modo = elegirModo(); const lista = Promise.all(['cabana.jpg', 'fuego.webp?v=5', 'cojin.webp?v=5'].map(f => cargar(`${IMG}${modo}/${f}`)));
+modo = elegirModo(); const lista = Promise.all(['cabana.jpg', 'fuego.webp?v=6', 'cojin.webp?v=6'].map(f => cargar(`${IMG}${modo}/${f}`)));
 $('#abrir').onclick = async () => {
   const b = $('#abrir'); if (b.disabled) return; b.disabled = true; b.style.opacity = 0; Musica.iniciar(); await listasR;
   cajaR.style.transform = 'translate(-50%,-50%) scale(1.12)'; setTimeout(() => luzR.classList.add('si'), 380); await animar(cajaR, 0, cajaR.cuadros.length - 1, 1900 / cajaR.cuadros.length); $('#destello').style.opacity = 1; await Promise.all([espera(1350), lista]);
