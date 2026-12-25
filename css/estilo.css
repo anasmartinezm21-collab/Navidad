@@ -56,6 +56,12 @@ button:focus:not(:focus-visible){outline:none}
 .viajera{width:26px;height:26px;margin:-13px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#fffbe9,#ffd27a 35%,transparent);filter:drop-shadow(0 0 12px #ffc65e)}
 .haloEstrella{pointer-events:none;border-radius:50%;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,232,170,.95),rgba(255,195,90,.42) 32%,transparent);transition:opacity 3s ease,transform 4s ease;transform:scale(.5)}
 .haloEstrella.si{opacity:1;transform:none}
+.haloEstrella::before,.haloEstrella::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background:linear-gradient(90deg,transparent 4%,rgba(255,240,190,.95) 50%,transparent 96%) center/100% 3.5% no-repeat,linear-gradient(transparent 4%,rgba(255,240,190,.95) 50%,transparent 96%) center/3.5% 100% no-repeat}
+.haloEstrella::after{transform:rotate(45deg) scale(.6)}
+.haloEstrella.si::before,.haloEstrella.si::after{opacity:.85}
+.haloEstrella.late{animation:lateEstrella 2.4s ease-in-out infinite}
+.haloEstrella.estalla{transform:scale(1.4);transition:opacity .6s ease,transform 1.6s ease}
+@keyframes lateEstrella{0%,100%{opacity:.55;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 .sobreZona::before{content:"";position:absolute;inset:-26%;background:radial-gradient(closest-side,rgba(190,140,235,.7),transparent);mix-blend-mode:screen;animation:latir 2.8s ease-in-out infinite;border-radius:50%}
 
 .redondo{position:fixed;z-index:30;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:url(../recursos/imagenes/t_verde.jpg) center/160px;box-shadow:0 3px 9px rgba(10,4,0,.5);display:grid;place-items:center;opacity:.88;transition:opacity .5s ease}
@@ -220,10 +226,12 @@ button.pieza:focus-visible{outline-offset:-4px;z-index:2}
 
 /* mensaje final */
 #mensajeFinal{position:absolute;z-index:4;opacity:0;transform:translateY(12px);transition:opacity 2.6s ease,transform 2.6s ease}
+#reiniciar{position:absolute;z-index:5;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;padding:8px 22px;font-size:17px;opacity:0;transition:opacity 1.6s ease}
+#reiniciar.ver{opacity:1}
 #mensajeFinal.ver{opacity:1;transform:none}
 #mensajeFinal .carta{width:100%;max-height:inherit;padding:24px 26px}
 .motas{left:0;top:0;pointer-events:none}
 @media(max-width:480px){.carta{padding:30px 26px;font-size:22px}.trivia{padding:26px 16px 20px}.pregunta{padding:26px 20px 20px}.fieltro::before{inset:7px}}
 @media(max-height:620px){.introTrivia{font-size:16px;line-height:1.3;padding:18px 20px}.trivia .frase{font-size:16px;margin-bottom:12px}}
 @media(max-height:480px){.carta{font-size:20px;padding:22px 26px}.sobreCristal .carta{max-height:calc(100dvh - 130px);font-size:20px}.tarj{aspect-ratio:1.5}.opc{min-height:44px;margin-bottom:7px}.rejPlanes{grid-template-columns:repeat(4,minmax(0,1fr))}.plan img{height:62px}}
-@media(prefers-reduced-motion:reduce){.brillo.pulso{animation:none;opacity:.35}.chispa,.calor{animation:none}}
+@media(prefers-reduced-motion:reduce){.brillo.pulso{animation:none;opacity:.35}.chispa,.calor,.haloEstrella.late{animation:none}}

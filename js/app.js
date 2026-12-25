@@ -94,7 +94,7 @@ function camara(S, fx = .5, fy = .5, k = 1, dur = 0, anclaY = .5, anclaX = .5) {
 function cuadroDe(src, i, c, f) { const d = el('div', 'cuadroHoja'); d.style.backgroundImage = `url(${src})`; d.style.backgroundSize = `${c * 100}% ${f * 100}%`; d.style.backgroundPosition = `${c > 1 ? (i % c) * 100 / (c - 1) : 0}% ${f > 1 ? Math.floor(i / c) * 100 / (f - 1) : 0}%`; return d; }
 function tira(S, nombre, caja, cls = '') {
   const d = poner(el('div', 'tira ' + cls), ...caja), [n, c, f] = D.hojas[nombre]; d.cuadros = [];
-  for (let i = 0; i < n; i++) { const q = cuadroDe(`${IMG}${modo}/${nombre}.webp`, i, c, f); d.append(q); d.cuadros.push(q); }
+  for (let i = 0; i < n; i++) { const q = cuadroDe(`${IMG}${modo}/${nombre}.webp?v=5`, i, c, f); d.append(q); d.cuadros.push(q); }
   S.l.append(d); return d;
 }
 async function animar(d, de, a, ms) {
@@ -133,8 +133,8 @@ function montar1() {
   S1.cuadro = poner(el('div', 'cuadro'), ...D.photo); l.append(S1.cuadro); pintarPiezas(S1.cuadro);
   // adornos: recortes de la misma escena
   const [bx, by, bw, bh] = D.treebox; S1.adornos = D.orn.map(([x, y, r]) => {
-    const a = poner(el('div', 'adorno'), x - r, y - r, 2 * r, 2 * r); a.style.backgroundImage = `url(${IMG}${modo}/adornos.webp)`; a.style.backgroundSize = `${bw}px ${bh}px`; a.style.backgroundPosition = `${bx - x + r}px ${by - y + r}px`; l.append(a); return a; });
-  S1.luces = el('div', 'capaImg luces'); S1.luces.append(el('img', 'capaImg', { alt: '', src: `${IMG}${modo}/completo.webp` })); l.append(S1.luces);
+    const a = poner(el('div', 'adorno'), x - r, y - r, 2 * r, 2 * r); a.style.backgroundImage = `url(${IMG}${modo}/adornos.webp?v=5)`; a.style.backgroundSize = `${bw}px ${bh}px`; a.style.backgroundPosition = `${bx - x + r}px ${by - y + r}px`; l.append(a); return a; });
+  S1.luces = el('div', 'capaImg luces'); S1.luces.append(el('img', 'capaImg', { alt: '', src: `${IMG}${modo}/completo.webp?v=5` })); l.append(S1.luces);
   const [sx, sy] = D.star, hr = w * (modo === 'portrait' ? .2 : .1); S1.halo = poner(el('div', 'haloEstrella'), sx - hr, sy - hr, 2 * hr, 2 * hr); l.append(S1.halo);
   // la foto y la nieve quedan por encima de la capa iluminada
   l.append(cv, S1.cuadro);
@@ -145,7 +145,7 @@ function montar1() {
     const o = OBJETOS[k], [x, y, ow, oh] = D.box[k], d = (n++ * 1.1) + 's';
     const b = el('img', 'brillo pulso', { alt: '', src: `${IMG}${modo}/brillo-${k}.webp` }); b.style.setProperty('--d', d); poner(b, D.glow[k][0], D.glow[k][1], D.glow[k][2], D.glow[k][3]);
     const c = poner(el('span', 'chispa'), x + ow * .2, y + oh * .22); c.style.setProperty('--d', d);
-    const marca = poner(el('img', 'marca', { alt: '', src: IMG + 'estrella.png' }), x + ow * (k === 'sofa' ? .52 : k === 'globe' ? .8 : k === 'gramo' && modo !== 'portrait' ? .46 : .9), y + oh * .08);
+    const marca = poner(el('img', 'marca', { alt: '', src: IMG + 'estrella.png' }), x + ow * (k === 'sofa' ? .52 : k === 'globe' ? .8 : k === 'gramo' ? (modo === 'portrait' ? .62 : .46) : .9), y + oh * .08);
     const bt = poner(el('button', 'objeto', { 'aria-label': o.nombre }), x, y, ow, oh);
     bt.style.clipPath = `polygon(${D.forma[k].map(p => p[0] + '% ' + p[1] + '%').join(',')})`; // solo responde la silueta del objeto
     bt.onclick = () => { if (!ocupado) o.abre(); };
@@ -161,7 +161,7 @@ function montar1() {
 function refrescar() {
   E.adornos.forEach((id, i) => S1.adornos[i].classList.add('si'));
   for (const k in OBJETOS) S1.obj[k].marca.classList.toggle('si', hecha(OBJETOS[k].id));
-  const t = todas() && E.adornos.length === 6; S1.luces.style.opacity = t ? 1 : ''; S1.halo.classList.toggle('si', t); S1.arbol.hidden = !t;
+  const t = todas() && E.adornos.length === 6; S1.luces.style.opacity = t ? 1 : ''; S1.halo.classList.toggle('si', t); S1.halo.classList.toggle('late', t); S1.arbol.hidden = !t; // la estrella late para invitar a tocar el árbol
 }
 
 /* Cada sorpresa suma su adorno una sola vez */
@@ -341,8 +341,8 @@ function cine(v) {
 
 /* ---------- segunda escena ---------- */
 function montar2() {
-  D = DATOS[modo]; const l = $('#escena2 .lienzo'); l.innerHTML = ''; const [w, h] = D.s2; S2 = { l, w, h, seg: modo === 'portrait' ? [.86, .84] : [.93, .9] }; poner(l, 0, 0, w, h); $('#escena2 .fondo').style.backgroundImage = `url(${IMG}${modo}/juntos.jpg)`;
-  l.append(el('img', 'capaImg', { src: `${IMG}${modo}/juntos.jpg`, alt: 'Los dos, como muñecos de fieltro, sentados juntos en el sofá' })); fuego(tira(S2, 's2fuego', D.s2fire, 'pluma')); const [fx, fy, fw, fh] = D.s2fire; l.append(poner(el('div', 'calor'), fx - fw, fy - fh * .7, fw * 3, fh * 2.6));
+  D = DATOS[modo]; const l = $('#escena2 .lienzo'); l.innerHTML = ''; const [w, h] = D.s2; S2 = { l, w, h, seg: modo === 'portrait' ? [.86, .84] : [.93, .9] }; poner(l, 0, 0, w, h); $('#escena2 .fondo').style.backgroundImage = `url(${IMG}${modo}/juntos.jpg?v=5)`;
+  l.append(el('img', 'capaImg', { src: `${IMG}${modo}/juntos.jpg?v=5`, alt: 'Los dos, como muñecos de fieltro, sentados juntos en el sofá' })); fuego(tira(S2, 's2fuego', D.s2fire, 'pluma')); const [fx, fy, fw, fh] = D.s2fire; l.append(poner(el('div', 'calor'), fx - fw, fy - fh * .7, fw * 3, fh * 2.6));
   S2.regalos = tira(S2, 'regalo', D.gifts, 'pluma');
 }
 function ubicarFinal() {
@@ -355,13 +355,17 @@ function ubicarFinal() {
 async function finalizar() {
   if (enFinal || ocupado) return; ocupado = true; E.final = true; guardar(); Musica.apagar(7);
   for (const k in S1.obj) { S1.obj[k].b.className = 'brillo'; S1.obj[k].c.remove(); }
-  $('#escena1').inert = true; await espera(500); S1.luces.style.opacity = 1; S1.halo.classList.add('si'); await Promise.all([espera(4200), precargar2()]);
+  const yaLucia = S1.halo.classList.contains('si');
+  $('#escena1').inert = true; S1.halo.classList.remove('late'); S1.halo.classList.add('si', 'estalla'); await espera(yaLucia ? 100 : 700); S1.luces.style.opacity = 1; await Promise.all([espera(yaLucia ? 1100 : 3800), precargar2()]);
   const [x, y, w, h] = D.box.sofa; for (const k in S1.obj) S1.obj[k].marca.classList.remove('si'); camara(S1, (x + w / 2) / S1.w, (y + h * .3) / S1.h, modo === 'portrait' ? 1.5 : 1.75, 4.5); await espera(2700);
   enFinal = true; montar2(); const e2 = $('#escena2'); const [gx, gy, gw, gh] = D.gifts; camara(S2, .5, .5, 1, 0, .5); if (modo !== 'portrait') camara(S2, .5, 0, 1, 0, 0); e2.hidden = false; e2.style.opacity = 0; e2.offsetWidth; e2.style.opacity = 1; await espera(2600); $('#escena1').hidden = true; await espera(1500);
   camara(S2, (gx + gw / 2) / S2.w, (gy + gh * .42) / S2.h, modo === 'portrait' ? 1.75 : 2.1, 3.4); await espera(3500); await animar(S2.regalos, 0, S2.regalos.cuadros.length - 1, 3000 / S2.regalos.cuadros.length); await espera(4200);
   const m = ubicarFinal(); await espera(1700); m.classList.add('ver'); ocupado = false;
+  await espera(5000); const b = el('button', 'boton', { id: 'reiniciar', text: 'Reiniciar' }); b.onclick = reiniciar; $('#escena2').append(b); b.offsetWidth; b.classList.add('ver');
 }
-const precargar2 = () => Promise.all(['juntos.jpg', 'regalo.webp', 's2fuego.webp'].map(f => cargar(`${IMG}${modo}/${f}`)));
+// borra el progreso de este dispositivo y vuelve al regalo cerrado
+function reiniciar() { try { localStorage.removeItem(CLAVE); } catch {} location.reload(); }
+const precargar2 = () => Promise.all(['juntos.jpg?v=5', 'regalo.webp?v=5', 's2fuego.webp?v=5'].map(f => cargar(`${IMG}${modo}/${f}`)));
 
 /* ---------- inicio ---------- */
 const cajaR = $('#cajaRegalo'); cajaR.append(el('img', '', { src: IMG + 'inicio/regalo.webp', alt: '' }));
@@ -369,13 +373,13 @@ const hojasR = DATOS.inicio.map((h, k) => IMG + `inicio/abrir${k + 1}.webp`); co
 DATOS.inicio.forEach(([n, c, f], k) => { for (let i = 0; i < n; i++) cajaR.append(cuadroDe(hojasR[k], i, c, f)); }); cajaR.cuadros = [...cajaR.children]; const luzR = el('div', ''); luzR.id = 'luzRegalo'; luzR.style.zIndex = 20; cajaR.append(luzR);
 function medirInicio() { const l = Math.max(innerWidth, innerHeight) * 1.0, L = Math.max(l, Math.min(innerWidth / .5, innerHeight / .62)); const lado = innerWidth < innerHeight ? Math.max(innerHeight, Math.min(innerWidth / .44, innerHeight * 1.05)) : Math.max(innerWidth, L); poner(cajaR, innerWidth / 2, innerHeight / 2, lado, lado); const [x, y, w] = DATOS.regalo; const b = $('#abrir'); poner(b, innerWidth / 2 + (x - .5) * lado, innerHeight / 2 + (y - .5) * lado, w * lado, w * lado); }
 medirInicio(); const nv = nieve($('#nieveInicio'), 110, 2.4);
-modo = elegirModo(); const lista = Promise.all(['cabana.jpg', 'fuego.webp', 'cojin.webp'].map(f => cargar(`${IMG}${modo}/${f}`)));
+modo = elegirModo(); const lista = Promise.all(['cabana.jpg', 'fuego.webp?v=5', 'cojin.webp?v=5'].map(f => cargar(`${IMG}${modo}/${f}`)));
 $('#abrir').onclick = async () => {
   const b = $('#abrir'); if (b.disabled) return; b.disabled = true; b.style.opacity = 0; Musica.iniciar(); await listasR;
   cajaR.style.transform = 'translate(-50%,-50%) scale(1.12)'; setTimeout(() => luzR.classList.add('si'), 380); await animar(cajaR, 0, cajaR.cuadros.length - 1, 1900 / cajaR.cuadros.length); $('#destello').style.opacity = 1; await Promise.all([espera(1350), lista]);
   modo = elegirModo(); montar1(); $('#escena1').hidden = false; $('#inicio').hidden = true; ocupado = true; $('#destello').style.opacity = 0; await espera(900);
   const c = el('div'); const carta = parrafos(CONTENIDO.bienvenida, 'carta fieltro'); c.append(carta); let id; const fin = () => { clearTimeout(id); cerrarCapa(); };
-  abrir(c, { clase: 'claro', cerrar: false, nombre: 'Bienvenida', luego: () => { ocupado = false; const falta = E.hechas.filter(h => !E.adornos.includes(h)); if (falta.length) { pendientes = falta; entregar(); } } });
+  abrir(c, { clase: 'claro', cerrar: false, nombre: 'Bienvenida', luego: () => { ocupado = false; const falta = E.hechas.filter(h => !E.adornos.includes(h)); if (falta.length) { pendientes = falta; entregar(); } else if (todas() && !E.final) finalizar(); } });
   id = setTimeout(fin, 32000); setTimeout(() => { $('#capa').addEventListener('click', fin, { once: true }); addEventListener('keydown', fin, { once: true }); }, 1500);
 };
 
