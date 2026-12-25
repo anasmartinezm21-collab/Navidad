@@ -145,8 +145,7 @@ function montar1() {
     const o = OBJETOS[k], [x, y, ow, oh] = D.box[k], d = (n++ * 1.1) + 's';
     const b = el('img', 'brillo pulso', { alt: '', src: `${IMG}${modo}/brillo-${k}.webp` }); b.style.setProperty('--d', d); poner(b, D.glow[k][0], D.glow[k][1], D.glow[k][2], D.glow[k][3]);
     const c = poner(el('span', 'chispa'), x + ow * .2, y + oh * .22); c.style.setProperty('--d', d);
-    const marca = poner(el('img', 'marca', { alt: '', src: IMG + 'estrella.png' }), x + ow * (k === 'sofa' ? .52 : k === 'globe' ? .8 : k === 'gramo' ? (modo === 'portrait' ? .47 : .46) : .9), y + oh * (k === 'gramo' && modo === 'portrait' ? .83 : .08));
-    marca.classList.toggle('grande', modo === 'portrait'); // en celular la escena se ve más pequeña
+    const marca = poner(el('img', 'marca', { alt: '', src: IMG + 'estrella.png' }), x + ow * (k === 'sofa' ? .52 : k === 'globe' ? .8 : k === 'gramo' && modo !== 'portrait' ? .46 : .9), y + oh * .08);
     const bt = poner(el('button', 'objeto', { 'aria-label': o.nombre }), x, y, ow, oh);
     bt.style.clipPath = `polygon(${D.forma[k].map(p => p[0] + '% ' + p[1] + '%').join(',')})`; // solo responde la silueta del objeto
     bt.onclick = () => { if (!ocupado) o.abre(); };
@@ -186,13 +185,13 @@ let alCerrar = null, focoPrevio = null, turno = 0;
 function abrir(cont, { clase = '', cerrar = true, luego = null, nombre = '' } = {}) {
   const c = $('#capa'); turno++; focoPrevio = document.activeElement; c.className = clase; c.innerHTML = ''; c.append(cont); cont.classList.add('caja'); alCerrar = luego; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', nombre);
   if (cerrar) { const b = el('button', 'cerrar', { 'aria-label': 'Cerrar' }); b.onclick = () => cerrarCapa(); cont.append(b); }
-  c.hidden = false; c.querySelectorAll('.carta').forEach(ajustarLetra); c.offsetWidth; c.classList.add('ver'); c.cerrable = cerrar; c.scrollTop = 0; setTimeout(() => { const f = $('#capa .cerrar'); if (f) f.focus({ preventScroll: true }); }, 60);
+  c.hidden = false; c.querySelectorAll('.carta').forEach(ajustarLetra); c.offsetWidth; c.classList.add('ver'); c.cerrable = cerrar; setTimeout(() => { const f = $('#capa .cerrar'); if (f) f.focus({ preventScroll: true }); }, 60);
 }
 // en pantallas pequeñas reduce la letra para que el mensaje se vea completo
 function ajustarLetra(c) { c.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(c).fontSize); f > 17 && c.scrollHeight > c.clientHeight + 1; f -= .5) c.style.fontSize = f + 'px'; }
 async function cerrarCapa() {
   const c = $('#capa'), f = alCerrar, t = turno; alCerrar = null; if (c.hidden) return; c.classList.remove('ver'); await espera(600); if (t !== turno) return;
-  c.hidden = true; c.innerHTML = ''; try { if (f) f(); } catch (e) { console.error(e); } if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
+  c.hidden = true; c.innerHTML = ''; if (f) f(); if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
   if (!ocupado && pendientes.length) entregar();
 }
 $('#capa').addEventListener('click', e => { if ((e.target === $('#capa')) && $('#capa').cerrable) cerrarCapa(); });
@@ -232,13 +231,13 @@ function abrirCancion() {
   const C = CONTENIDO.cancion, t = el('div', 'tarjeta'), f = parrafos(C.tarjeta, 'carta fieltro'), pie = el('div', 'centro'); t.append(el('div', 'cinta'), f); f.append(pie);
   const b = el('button', 'boton morado', { text: '▶\uFE0E  Escuchar la canción' }); pie.append(b); let quitar = () => {}, iniciada = false;
   b.onclick = () => {
-    iniciada = true; completar('cancion'); Musica.pausar('cancion'); b.remove(); pie.style.margin = '0';
+    iniciada = true; Musica.pausar('cancion'); b.remove(); pie.style.margin = '0';
     const r = el('div', 'reproductorYT'), y = el('iframe', '', { allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', title: `${C.titulo}, de ${C.artista}`, referrerpolicy: 'strict-origin-when-cross-origin' });
     y.src = `https://www.youtube.com/embed/${C.youtube}?autoplay=1&playsinline=1&rel=0&enablejsapi=1` + (location.origin.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '');
-    r.append(y); const vol = el('button', 'boton', { text: 'Volver a la cabaña' }); vol.style.marginTop = '16px'; vol.onclick = () => cerrarCapa(); pie.append(r, vol); const bajar = () => f.scrollTo({ top: f.scrollHeight, behavior: 'smooth' }); setTimeout(bajar, 60); let vivo = false, listo = false;
+    r.append(y); pie.append(r); r.scrollIntoView({ behavior: 'smooth', block: 'end' }); let vivo = false, listo = false;
     const alterna = () => { if (listo || !r.isConnected) return; listo = true; quitar(); Musica.seguir('cancion'); r.innerHTML = '';
       const im = el('img', '', { alt: `${C.titulo}, de ${C.artista}`, src: `https://i.ytimg.com/vi/${C.youtube}/hqdefault.jpg` }); im.onerror = () => { im.onerror = null; im.src = IMG + 'cancion.jpg'; }; r.append(im);
-      const d = el('div', 'despues'); d.append(el('b', '', { text: `“${C.titulo}”, de ${C.artista}` }), el('span', '', { text: 'Escúchala después.' })); const a = el('a', 'boton morado', { href: 'https://youtu.be/' + C.youtube, target: '_blank', rel: 'noopener', text: 'Abrir en YouTube' }); a.onclick = () => Musica.pausar('cancion'); vol.before(d, a, document.createElement('br')); setTimeout(bajar, 60); completar('cancion'); };
+      const d = el('div', 'despues'); d.append(el('b', '', { text: `“${C.titulo}”, de ${C.artista}` }), el('span', '', { text: 'Escúchala después.' })); const a = el('a', 'boton morado', { href: 'https://youtu.be/' + C.youtube, target: '_blank', rel: 'noopener', text: 'Abrir en YouTube' }); a.onclick = () => Musica.pausar('cancion'); pie.append(d, a); a.scrollIntoView({ behavior: 'smooth', block: 'end' }); completar('cancion'); };
     const oir = e => { if (e.source !== y.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return; vivo = true; let m; try { m = JSON.parse(e.data); } catch { return; }
       if (m.event === 'onError') alterna(); const st = m.event === 'onStateChange' ? m.info : m.info && m.info.playerState; if (st === 1) { listo = true; completar('cancion'); } };
     const viola = e => { if (/youtube/.test(e.blockedURI)) alterna(); };

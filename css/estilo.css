@@ -48,8 +48,7 @@ button:focus:not(:focus-visible){outline:none}
 .chispa::before,.chispa::after{content:"";position:absolute;left:50%;top:50%;width:2.5px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(transparent,#fff0c4,transparent)}
 .chispa::after{transform:translate(-50%,-50%) rotate(90deg)}
 @keyframes chispa{0%,8%,40%,100%{opacity:0;transform:scale(.3) rotate(0)}22%{opacity:1;transform:scale(1) rotate(35deg)}}
-.marca{width:46px;margin:-23px;opacity:0;transform:scale(.4);transition:opacity 1s ease,transform 1.2s ease;filter:sepia(.45) hue-rotate(-12deg) saturate(1.35) brightness(1.55) drop-shadow(0 3px 4px rgba(20,8,2,.55)) drop-shadow(0 0 9px rgba(255,205,110,.75))}
-.marca.grande{width:84px;margin:-42px}
+.marca{width:46px;margin:-23px;opacity:0;transform:scale(.4);transition:opacity 1s ease,transform 1.2s ease;filter:drop-shadow(0 3px 4px rgba(20,8,2,.55)) drop-shadow(0 0 9px rgba(255,205,110,.75))}
 .marca.si{opacity:1;transform:none}
 .nieveVentana{pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .cuadro{overflow:hidden;box-shadow:inset 0 0 12px #000}
