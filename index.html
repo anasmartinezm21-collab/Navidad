@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un regalo de Navidad</title>
+<meta name="claude:search" content="Experiencia navideña interactiva con estética de fieltro artesanal. Se abre un regalo y aparece una cabaña con objetos que se tocan: rompecabezas, gramófono, bola de cristal, trivia, audio y sofá. Cada sorpresa agrega un adorno al árbol.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="recursos/imagenes/estrella.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main id="mundo">
+  <section id="escena1" class="escena" aria-label="La cabaña navideña" hidden><div class="fondo"></div><div class="lienzo"></div></section>
+  <section id="escena2" class="escena" aria-label="Navidad juntos" hidden><div class="fondo"></div><div class="lienzo"></div></section>
+  <section id="inicio" aria-label="Regalo">
+    <div id="cajaRegalo"></div>
+    <canvas id="nieveInicio" aria-hidden="true"></canvas>
+    <button id="abrir" aria-label="Abrir el regalo"></button>
+  </section>
+  <div id="destello" aria-hidden="true"></div>
+</main>
+<div id="capa" hidden></div>
+<button id="sonido" class="redondo" aria-label="Silenciar la música" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5"/><ellipse cx="6.6" cy="17.6" rx="2.6" ry="2.1"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2.1"/><path class="tacha" d="M3.5 3.5l17 17"/></svg>
+</button>
+<script src="js/contenido.js"></script>
+<script src="js/datos-escena.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
